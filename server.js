@@ -17,14 +17,14 @@ connectDB();
 //rest object
 const app = express();
 
-//middelwares
-app.use(cors());
-app.use(express.json());
-app.use(morgan("dev"));
+//middelwares this is global middleware applied to all routes
+app.use(cors()); //cors is a middleware that handle cross origin requests
+app.use(express.json()); //express.json is a middleware that parse the json body of the request
+app.use(morgan("dev")); //morgan is a middleware that log the requests to the console 
 
 //routes
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/category", categoryRoutes);
+app.use("/api/v1/category", categoryRoutes); 
 app.use("/api/v1/product", productRoutes);
 
 //rest api
